@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>MindMetric — Student Wellness Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+    <main class="shell">
+        <header>
+            <div class="brand">
+                <div class="logo">✦</div>
+                <div>MindMetric<small>Student wellness insights</small></div>
+            </div>
+            <div class="api-pill"><span class="dot" id="apiDot"></span><span id="apiStatus">Checking API
+                    connection…</span></div>
+        </header>
+
+        <section class="hero">
+            <div class="eyebrow">A data-informed wellness experience</div>
+            <h1>Understand your habits.<br><span>Explore your wellbeing.</span></h1>
+            <p>Share a few details about your daily digital habits, study routine, sleep and activity. Your information
+                is sent to the prediction model running on your FastAPI backend.</p>
+        </section>
+
+        <div class="layout">
+            <section class="panel form-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Student profile</h2>
+                        <p>Complete the details below to generate a model prediction.</p>
+                    </div>
+                    <span class="step-tag">12 inputs</span>
+                </div>
+                <form id="predictionForm">
+                    <div class="section-title">01 · About you</div>
+                    <div class="fields">
+                        <div class="field"><label for="Age">Age <span class="hint">10–100</span></label><input id="Age"
+                                name="Age" type="number" min="10" max="100" value="21" required></div>
+                        <div class="field"><label for="Gender">Gender</label><select id="Gender" name="Gender" required>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select></div>
+                        <div class="field"><label for="Country">Country</label><select id="Country" name="Country"
+                                required>
+                                <option>India</option>
+                                <option>USA</option>
+                                <option>Canada</option>
+                                <option>Australia</option>
+                                <option>UK</option>
+                                <option>Germany</option>
+                                <option>Mexico</option>
+                                <option>Turkey</option>
+                                <option>France</option>
+                                <option>Other</option>
+                            </select></div>
+                        <div class="field"><label for="Academic_Level">Academic level</label><select id="Academic_Level"
+                                name="Academic_Level">
+                                <option>Undergraduate</option>
+                                <option>Graduate</option>
+                                <option>High School</option>
+                            </select></div>
+                    </div>
+
+                    <div class="section-title">02 · Digital habits</div>
+                    <div class="fields">
+                        <div class="field"><label for="Most_Used_Platform">Most-used platform</label><select
+                                id="Most_Used_Platform" name="Most_Used_Platform">
+                                <option>Instagram</option>
+                                <option>Facebook</option>
+                                <option>LinkedIn</option>
+                                <option>Snapchat</option>
+                                <option>Twitter</option>
+                                <option>YouTube</option>
+                                <option>TikTok</option>
+                                <option>LINE</option>
+                                <option>KakaoTalk</option>
+                                <option>VKontakte</option>
+                                <option>WhatsApp</option>
+                                <option>WeChat</option>
+                            </select></div>
+                        <div class="field"><label for="Purpose_Of_Use">Main purpose</label><select id="Purpose_Of_Use"
+                                name="Purpose_Of_Use">
+                                <option>Education</option>
+                                <option>Networking</option>
+                                <option>Entertainment</option>
+                                <option>News</option>
+                            </select></div>
+                        <div class="field"><label for="Avg_Daily_Usage_Hours">Daily social media use <span
+                                    class="range-value" id="usageValue">4 hours</span></label><input
+                                id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" type="range" min="0" max="24"
+                                step=".5" value="4">
+                            <div class="range-meta"><span>0 hours</span><span>24 hours</span></div>
+                        </div>
+                        <div class="field"><label for="Daily_Unlocks">Daily phone unlocks</label><input
+                                id="Daily_Unlocks" name="Daily_Unlocks" type="number" min="0" step="1" value="60"
+                                required></div>
+                    </div>
+
+                    <div class="section-title">03 · Daily routine</div>
+                    <div class="fields">
+                        <div class="field"><label for="Study_Hours">Study hours / day <span class="range-value"
+                                    id="studyValue">5 hours</span></label><input id="Study_Hours" name="Study_Hours"
+                                type="range" min="0" max="24" step=".5" value="5">
+                            <div class="range-meta"><span>0 hours</span><span>24 hours</span></div>
+                        </div>
+                        <div class="field"><label for="Physical_Activity_Hours">Physical activity / day <span
+                                    class="range-value" id="activityValue">1 hour</span></label><input
+                                id="Physical_Activity_Hours" name="Physical_Activity_Hours" type="range" min="0" max="2"
+                                step=".25" value="1">
+                            <div class="range-meta"><span>0 hours</span><span>2 hours</span></div>
+                        </div>
+                        <div class="field"><label for="Sleep_Hours_Per_Night">Sleep per night <span class="range-value"
+                                    id="sleepValue">7 hours</span></label><input id="Sleep_Hours_Per_Night"
+                                name="Sleep_Hours_Per_Night" type="range" min="0" max="24" step=".5" value="7">
+                            <div class="range-meta"><span>0 hours</span><span>24 hours</span></div>
+                        </div>
+                        <div class="field"><label for="Stress_Level">Current stress level</label><select
+                                id="Stress_Level" name="Stress_Level">
+                                <option>Low</option>
+                                <option>Medium</option>
+                                <option>High</option>
+                                <option>Very High</option>
+                            </select></div>
+                    </div>
+                    <div class="error" id="errorBox" role="alert"></div>
+                    <div class="actions">
+                        <button class="primary" id="submitBtn" type="submit">Generate my prediction <span
+                                aria-hidden="true">→</span></button>
+                        <button class="secondary" type="reset">Reset form</button>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="side">
+                <section class="panel result-card" aria-live="polite">
+                    <div class="result-top">
+                        <h3>Prediction overview</h3>
+                        <div class="result-icon">✧</div>
+                    </div>
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-art">◌</div><strong>Your result will appear here</strong>
+                        <p>Fill in your profile and select Generate to request a prediction from your model.</p>
+                    </div>
+                    <div class="result-content" id="resultContent">
+                        <div class="score-label">Predicted mental health score</div>
+                        <div class="score" id="scoreValue">—</div>
+                        <div class="score-track">
+                            <div class="score-fill" id="scoreFill"></div>
+                        </div>
+                        <div class="score-note">Returned by your machine-learning model. The visual bar is illustrative
+                            only; no score range or clinical meaning has been assumed.</div>
+                    </div>
+                </section>
+
+                <section class="panel info-card">
+                    <h3>How it works</h3>
+                    <div class="info-row">
+                        <div class="info-symbol">01</div>
+                        <div><strong>Share your routine</strong><span>Enter your study, sleep, activity and digital-use
+                                details.</span></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-symbol">02</div>
+                        <div><strong>FastAPI processes it</strong><span>The form sends a JSON request to your
+                                <code>/predict</code> endpoint.</span></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-symbol">03</div>
+                        <div><strong>See the model output</strong><span>Your backend returns the predicted score for
+                                display here.</span></div>
+                    </div>
+                </section>
+                <div class="notice">Important: This is an educational machine-learning project, not a medical or
+                    psychological assessment. The prediction is not a diagnosis and should not be used to make
+                    healthcare decisions.</div>
+            </aside>
+        </div>
+        <footer>MindMetric · Student Wellness Predictor · Built with HTML, CSS, JavaScript & FastAPI</footer>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="/static/app.js" defer></script>
+</body>
+
+</html>
